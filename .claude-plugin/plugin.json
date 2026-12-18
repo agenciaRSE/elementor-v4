@@ -6,6 +6,7 @@
     "name": "Diego Meijide (AGENCIA RSE)",
     "url": "https://agenciarse.com"
   },
+  "homepage": "https://agenciarse.com/en/claude-skills/elementor-v4/",
   "repository": "https://github.com/agenciaRSE/elementor-v4",
   "license": "MIT",
   "keywords": ["elementor", "elementor-4", "atomic", "wordpress", "page-builder"]
