@@ -1,0 +1,19 @@
+{
+  "name": "elementor-v4",
+  "owner": {
+    "name": "Diego Meijide (AGENCIA RSE)",
+    "url": "https://agenciarse.com"
+  },
+  "metadata": {
+    "description": "Elementor 4: build with atomic elements, not classic widgets."
+  },
+  "plugins": [
+    {
+      "name": "elementor-v4",
+      "source": "./",
+      "description": "Build Elementor 4 pages with atomic elements (accordion, tabs, form, carousel, grid, list, loop, background video) instead of classic v3 widgets.",
+      "version": "1.0.0",
+      "category": "development"
+    }
+  ]
+}

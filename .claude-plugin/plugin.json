@@ -1,0 +1,12 @@
+{
+  "name": "elementor-v4",
+  "version": "1.0.0",
+  "description": "Build Elementor 4 pages with atomic elements (accordion, tabs, form, carousel, grid, list, loop, background video) instead of classic v3 widgets. Reads the site's own element registry first, so it does not go stale.",
+  "author": {
+    "name": "Diego Meijide (AGENCIA RSE)",
+    "url": "https://agenciarse.com"
+  },
+  "repository": "https://github.com/agenciaRSE/elementor-v4",
+  "license": "MIT",
+  "keywords": ["elementor", "elementor-4", "atomic", "wordpress", "page-builder"]
+}
