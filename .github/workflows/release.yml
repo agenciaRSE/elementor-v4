@@ -1,0 +1,41 @@
+# Publishes a release with elementor-v4.zip (for Claude Desktop and claude.ai) whenever the version in
+# .claude-plugin/plugin.json changes on main and no release with that tag exists yet.
+name: release
+
+on:
+  push:
+    branches: [main]
+    paths: ['.claude-plugin/plugin.json', 'skills/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version
+        id: v
+        run: echo "version=$(jq -r .version .claude-plugin/plugin.json)" >> "$GITHUB_OUTPUT"
+      - name: Skip if the tag exists
+        id: exists
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "v${{ steps.v.outputs.version }}" >/dev/null 2>&1; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+      - name: Build zip
+        if: steps.exists.outputs.skip != 'true'
+        run: |
+          mkdir -p dist
+          cd skills && zip -r -X ../dist/elementor-v4.zip elementor-v4 -x '*/.DS_Store'
+          unzip -l ../dist/elementor-v4.zip
+      - name: Release
+        if: steps.exists.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk -v v="${{ steps.v.outputs.version }}" '$0 ~ "^## "v {f=1; next} /^## / {f=0} f' CHANGELOG.md)
+          gh release create "v${{ steps.v.outputs.version }}" dist/elementor-v4.zip \
+            --title "Elementor v4 ${{ steps.v.outputs.version }}" --notes "${notes:-Updated to the latest Elementor release.}"
