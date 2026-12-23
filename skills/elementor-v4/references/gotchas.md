@@ -12,6 +12,10 @@ Each trap says where and when it was seen. Version-bound ones: check them again 
   footer template crosses styles between them. Make them unique across the whole site.
 - **Pro carousel missing** with Pro ≥ 4.4: the licence lacks the `atomic-carousel` feature (unlicensed or
   expired Pro). `registry.php` says so. Do not fake it with v3 widgets without telling the user.
+- **`e-form-file-upload` › `file-types`: no spaces after the commas.** Write `.pdf,.dwg,.jpg`. With
+  `.pdf, .dwg, .jpg` the validator strips the dot before the space, so only the first type passes and every
+  other file gets "This file type is not allowed" (Pro 4.4, Dec 2026). Types WordPress does not allow
+  (`.dwg`) also need a filter on `wp_check_filetype_and_ext`. Test by sending a real file of each kind.
 
 ## Defaults that break the layout
 
