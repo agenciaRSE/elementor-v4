@@ -36,6 +36,7 @@ Each trap says where and when it was seen. Version-bound ones: check them again 
 Seen with Elementor 4.3.5 + Novamira 1.12.12 (2026-10-26). Novamira 2.0.4 says it wraps scalars for
 atomic settings and styles: still read the document back after saving.
 
+- Replacing the content of a **published** page through Novamira (`elementor-set-content`) can leave the global class index of the old content: the page then loads no `global-<id>-frontend-*.css` and shows default blue buttons and broken grids, while the draft you copied from looks fine (4.4.4, Dec 2026). Check `count(get_post_meta($id, '_elementor_used_global_class'))` against the source page. Fix: delete the metas `_elementor_used_global_class` and `_elementor_global_class_usage_indexed` of that page, run `do_action('elementor/atomic-widgets/styles/clear', ['global', $id])`, and purge the page cache. Do it before generating critical CSS.
 - `elementor-set-content` dropped `styles` on elements other than `e-flexbox` / `e-div-block`
   (`e-grid`, `e-tabs*`, `e-accordion*`, `e-form`), did not wrap scalar settings of those, and refused
   `source` on `e-self-hosted-video`.
